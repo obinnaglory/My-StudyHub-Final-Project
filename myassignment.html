@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Manage your assignments and deadlines with StudyHub Planner.">
+
+    <title>StudyHub Planner | My Assignments</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script type="module" src="js/assignments-page.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="index.html" class="logo">
+                <img src="https://www.bing.com/th/id/OIP.mM3d6MZtdryTnThgMLl4kgHaE7?w=193&h=135&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2">
+            <span>StudyHub</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="assignments.html" class="active">Assignments</a>
+            <a href="schedule.html">Study Schedule</a>
+            <a href="progress.html">My Progress</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="sign-out-btn"
+                class="btn btn-outline hidden"
+                type="button">
+                Sign Out
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="page-main">
+    <div class="container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-heading">
+
+            <div>
+                <span class="eyebrow">STAY ORGANIZED</span>
+
+                <h1>My Assignments</h1>
+
+                <p>
+                    Keep track of your coursework, deadlines
+                    and academic responsibilities.
+                </p>
+            </div>
+
+            <a href="dashboard.html" class="btn btn-outline">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- AUTHENTICATION MESSAGE -->
+        <div id="page-message"
+            class="form-message"
+            role="status"
+            aria-live="polite">
+            Checking your account...
+        </div>
+
+
+        <!-- ASSIGNMENT STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon blue">📝</div>
+
+                <div>
+                    <span>Total Assignments</span>
+                    <h2 id="total-count">0</h2>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon amber">⏳</div>
+
+                <div>
+                    <span>Pending</span>
+                    <h2 id="pending-count">0</h2>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+
+                <div>
+                    <span>Completed</span>
+                    <h2 id="completed-count">0</h2>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- ADD ASSIGNMENT -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+                <div>
+                    <span class="small-text">NEW TASK</span>
+                    <h2>Add an Assignment</h2>
+                </div>
+            </div>
+
+            <form id="assignment-form">
+
+                <input type="hidden" id="assignment-id">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="assignment-title">
+                            Assignment Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="assignment-title"
+                            placeholder="e.g. Research Paper"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="assignment-course">
+                            Course / Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            id="assignment-course"
+                            placeholder="e.g. Web Development"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="assignment-due">
+                            Due Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="assignment-due"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="assignment-priority">
+                            Priority
+                        </label>
+
+                        <select id="assignment-priority" required>
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                        id="save-assignment"
+                        class="btn btn-primary">
+                        Add Assignment
+                    </button>
+
+                    <button type="button"
+                        id="cancel-edit"
+                        class="btn btn-outline hidden">
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="assignment-form-message"
+                class="form-message"
+                role="status">
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH AND FILTERS -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+                <div>
+                    <span class="small-text">FIND YOUR TASKS</span>
+                    <h2>Search and Filter</h2>
+                </div>
+            </div>
+
+            <div class="filter-grid">
+
+                <div class="form-group">
+                    <label for="assignment-search">Search</label>
+
+                    <input
+                        type="search"
+                        id="assignment-search"
+                        placeholder="Search assignments or courses...">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="filter-course">Course</label>
+
+                    <select id="filter-course">
+                        <option value="all">All Courses</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="filter-priority">Priority</label>
+
+                    <select id="filter-priority">
+                        <option value="all">All Priorities</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="filter-status">Status</label>
+
+                    <select id="filter-status">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASSIGNMENT LIST -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+                <div>
+                    <span class="small-text">YOUR COURSEWORK</span>
+                    <h2>Assignment List</h2>
+                </div>
+
+                <span id="assignment-result-count"
+                    class="small-text">
+                    0 assignments
+                </span>
+            </div>
+
+
+            <div id="assignment-list" class="assignment-list">
+
+                <div class="empty-state">
+                    <div class="empty-icon">📚</div>
+
+                    <h3>No assignments yet</h3>
+
+                    <p>
+                        Add your first assignment using the form above.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+
+<footer class="site-footer">
+    <div class="container footer-content">
+
+        <a href="index.html" class="logo">
+                <img src="https://www.bing.com/th/id/OIP.mM3d6MZtdryTnThgMLl4kgHaE7?w=193&h=135&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2"
+                    alt="StudyHub Logo" />
+            <span>StudyHub</span>
+        </a>
+
+        <p>
+            Helping students plan better, study smarter
+            and achieve more.
+        </p>
+
+        <p class="copyright">
+            &copy; <span id="current-year"></span>
+            StudyHub Planner. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Plan and manage your study sessions with StudyHub Planner.">
+
+    <title>StudyHub Planner | Study Schedule</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script type="module" src="js/schedule-page.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">📚</span>
+            <span>StudyHub</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="schedule.html" class="active">Study Schedule</a>
+            <a href="progress.html">My Progress</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="sign-out-btn"
+                class="btn btn-outline hidden"
+                type="button">
+                Sign Out
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="page-main">
+    <div class="container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-heading">
+
+            <div>
+                <span class="eyebrow">PLAN YOUR LEARNING</span>
+
+                <h1>My Study Schedule</h1>
+
+                <p>
+                    Create a study routine, organize your sessions
+                    and make time for every course.
+                </p>
+            </div>
+
+            <a href="dashboard.html" class="btn btn-outline">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- PAGE MESSAGE -->
+        <div id="page-message"
+            class="form-message"
+            role="status"
+            aria-live="polite">
+            Checking your account...
+        </div>
+
+
+        <!-- STUDY STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon blue">📅</div>
+
+                <div>
+                    <span>Total Sessions</span>
+                    <h2 id="total-sessions">0</h2>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-icon green">📖</div>
+
+                <div>
+                    <span>Upcoming Sessions</span>
+                    <h2 id="upcoming-sessions">0</h2>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-icon amber">⏱️</div>
+
+                <div>
+                    <span>Study Hours</span>
+                    <h2 id="study-hours">0</h2>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- ADD STUDY SESSION -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+                <div>
+                    <span class="small-text">CREATE A STUDY PLAN</span>
+                    <h2>Add Study Session</h2>
+                </div>
+            </div>
+
+
+            <form id="schedule-form">
+
+                <input type="hidden" id="session-id">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="session-title">
+                            Session Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="session-title"
+                            placeholder="e.g. Mathematics Revision"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="session-course">
+                            Course / Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            id="session-course"
+                            placeholder="e.g. Mathematics"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="session-date">
+                            Study Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="session-date"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="session-start">
+                            Start Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="session-start"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="session-end">
+                            End Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="session-end"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="session-notes">
+                            Study Notes
+                        </label>
+
+                        <textarea
+                            id="session-notes"
+                            rows="3"
+                            placeholder="What do you plan to study?">
+                        </textarea>
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                        id="save-session"
+                        class="btn btn-primary">
+                        Add Study Session
+                    </button>
+
+                    <button type="button"
+                        id="cancel-session-edit"
+                        class="btn btn-outline hidden">
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <div id="schedule-form-message"
+                class="form-message"
+                role="status">
+            </div>
+
+        </section>
+
+
+        <!-- SCHEDULE FILTERS -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+                <div>
+                    <span class="small-text">ORGANIZE YOUR TIME</span>
+                    <h2>Find Study Sessions</h2>
+                </div>
+            </div>
+
+
+            <div class="filter-grid">
+
+                <div class="form-group">
+                    <label for="schedule-search">Search</label>
+
+                    <input
+                        type="search"
+                        id="schedule-search"
+                        placeholder="Search by title or course...">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="schedule-date-filter">
+                        Filter by Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="schedule-date-filter">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="schedule-course-filter">
+                        Filter by Course
+                    </label>
+
+                    <select id="schedule-course-filter">
+                        <option value="all">All Courses</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="button"
+                id="clear-schedule-filters"
+                class="btn btn-outline">
+                Clear Filters
+            </button>
+
+        </section>
+
+
+        <!-- STUDY SESSION LIST -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+                <div>
+                    <span class="small-text">YOUR PLANNED ACTIVITIES</span>
+                    <h2>My Study Sessions</h2>
+                </div>
+
+                <span id="session-result-count"
+                    class="small-text">
+                    0 sessions
+                </span>
+            </div>
+
+
+            <div id="schedule-list" class="schedule-list">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">📅</div>
+
+                    <h3>No study sessions yet</h3>
+
+                    <p>
+                        Create your first study session
+                        using the form above.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDY TIP -->
+        <section class="motivation-section schedule-tip">
+
+            <div class="motivation-content">
+
+                <div>
+                    <span class="eyebrow">STUDY TIP</span>
+
+                    <h2>Consistency is better than cramming.</h2>
+
+                    <p>
+                        Break your study time into manageable sessions.
+                        Take short breaks and stay focused on your goals.
+                    </p>
+                </div>
+
+                <div class="motivation-symbol">⏰</div>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+
+<footer class="site-footer">
+    <div class="container footer-content">
+
+        <a href="index.html" class="logo">
+                <img src="https://www.bing.com/th/id/OIP.mM3d6MZtdryTnThgMLl4kgHaE7?w=193&h=135&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2">
+            <span>StudyHub</span>
+        </a>
+
+        <p>
+            Helping students plan better, study smarter
+            and achieve more.
+        </p>
+
+        <p class="copyright">
+            &copy; <span id="current-year"></span>
+            StudyHub Planner. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+</body>
+</html>

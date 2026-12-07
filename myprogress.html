@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Track your academic performance and study progress with StudyHub Planner.">
+
+    <title>StudyHub Planner | My Progress</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script type="module" src="js/progress-page.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">📚</span>
+            <span>StudyHub</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="schedule.html">Study Schedule</a>
+            <a href="progress.html" class="active">My Progress</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="sign-out-btn"
+                class="btn btn-outline hidden"
+                type="button">
+                Sign Out
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="page-main">
+
+    <div class="container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-heading">
+
+            <div>
+                <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+
+                <h1>My Academic Progress</h1>
+
+                <p>
+                    Review your completed assignments,
+                    monitor your study habits and celebrate
+                    your academic growth.
+                </p>
+            </div>
+
+            <a href="dashboard.html" class="btn btn-outline">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- PAGE MESSAGE -->
+        <div id="page-message"
+            class="form-message"
+            role="status"
+            aria-live="polite">
+            Checking your account...
+        </div>
+
+
+        <!-- MAIN PROGRESS SUMMARY -->
+        <section class="dashboard-card overall-progress">
+
+            <div class="section-title-row">
+                <div>
+                    <span class="small-text">YOUR PERFORMANCE</span>
+                    <h2>Overall Assignment Progress</h2>
+                </div>
+
+                <span class="progress-badge"
+                    id="progress-label">
+                    Getting started
+                </span>
+            </div>
+
+
+            <div class="progress-circle-container">
+
+                <div class="progress-circle"
+                    id="progress-circle"
+                    role="img"
+                    aria-label="Assignment completion progress">
+
+                    <div class="progress-circle-inner">
+
+                        <strong id="progress-percentage">0%</strong>
+
+                        <span>Completed</span>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-description">
+
+                    <h3>Keep moving forward!</h3>
+
+                    <p>
+                        Every assignment you complete brings
+                        you one step closer to your academic goals.
+                    </p>
+
+                    <div class="progress-track">
+                        <div id="progress-bar"
+                            class="progress-fill"
+                            style="width: 0%">
+                        </div>
+                    </div>
+
+                    <p id="progress-summary">
+                        You have not completed any assignments yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon blue">📝</div>
+
+                <div>
+                    <span>Total Assignments</span>
+                    <h2 id="progress-total">0</h2>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+
+                <div>
+                    <span>Completed</span>
+                    <h2 id="progress-completed">0</h2>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-icon amber">⏳</div>
+
+                <div>
+                    <span>Pending</span>
+                    <h2 id="progress-pending">0</h2>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-icon purple">📚</div>
+
+                <div>
+                    <span>Total Courses</span>
+                    <h2 id="progress-courses">0</h2>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- STUDY TIME SUMMARY -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+
+                <div>
+                    <span class="small-text">TIME INVESTED</span>
+                    <h2>Study Time Summary</h2>
+                </div>
+
+                <span class="feature-icon green">⏱️</span>
+
+            </div>
+
+
+            <div class="study-time-summary">
+
+                <div class="study-time-item">
+                    <span>Total Study Sessions</span>
+                    <strong id="progress-sessions">0</strong>
+                </div>
+
+                <div class="study-time-item">
+                    <span>Total Study Hours</span>
+                    <strong id="progress-hours">0</strong>
+                </div>
+
+            </div>
+
+            <p class="small-text">
+                Study hours are calculated from your saved
+                study session start and end times.
+            </p>
+
+        </section>
+
+
+        <!-- COURSE PROGRESS -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+
+                <div>
+                    <span class="small-text">SUBJECT PERFORMANCE</span>
+                    <h2>Progress by Course</h2>
+                </div>
+
+            </div>
+
+
+            <div id="course-progress-list"
+                class="course-progress-list">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">📚</div>
+
+                    <h3>No course data yet</h3>
+
+                    <p>
+                        Add assignments to see your progress
+                        for each course.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACHIEVEMENTS -->
+        <section class="dashboard-card">
+
+            <div class="section-title-row">
+
+                <div>
+                    <span class="small-text">CELEBRATE YOUR EFFORT</span>
+                    <h2>My Achievements</h2>
+                </div>
+
+                <span class="feature-icon amber">🏆</span>
+
+            </div>
+
+
+            <div class="achievements-grid">
+
+                <article class="achievement-card"
+                    id="achievement-first">
+
+                    <div class="achievement-icon">🌱</div>
+
+                    <h3>First Step</h3>
+
+                    <p>
+                        Complete your first assignment.
+                    </p>
+
+                    <span class="achievement-status">
+                        Not unlocked
+                    </span>
+
+                </article>
+
+
+                <article class="achievement-card"
+                    id="achievement-five">
+
+                    <div class="achievement-icon">⭐</div>
+
+                    <h3>Getting Stronger</h3>
+
+                    <p>
+                        Complete five assignments.
+                    </p>
+
+                    <span class="achievement-status">
+                        Not unlocked
+                    </span>
+
+                </article>
+
+
+                <article class="achievement-card"
+                    id="achievement-ten">
+
+                    <div class="achievement-icon">🏆</div>
+
+                    <h3>Study Champion</h3>
+
+                    <p>
+                        Complete ten assignments.
+                    </p>
+
+                    <span class="achievement-status">
+                        Not unlocked
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOTIVATION -->
+        <section class="motivation-section">
+
+            <div class="motivation-content">
+
+                <div>
+
+                    <span class="eyebrow">KEEP GOING</span>
+
+                    <h2>Your progress matters, no matter how small.</h2>
+
+                    <p>
+                        Stay consistent, celebrate your wins
+                        and keep working towards your goals.
+                    </p>
+
+                    <a href="assignments.html"
+                        class="btn btn-primary">
+                        View My Assignments
+                    </a>
+
+                </div>
+
+                <div class="motivation-symbol">🎯</div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <div class="container footer-content">
+
+        <a href="index.html" class="logo">
+                <img src="https://www.bing.com/th/id/OIP.mM3d6MZtdryTnThgMLl4kgHaE7?w=193&h=135&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2">
+            <span>StudyHub</span>
+        </a>
+
+        <p>
+            Helping students plan better, study smarter
+            and achieve more.
+        </p>
+
+        <p class="copyright">
+            &copy; <span id="current-year"></span>
+            StudyHub Planner. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
