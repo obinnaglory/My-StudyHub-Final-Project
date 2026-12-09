@@ -23,10 +23,11 @@
 <header class="site-header">
     <div class="container header-content">
 
-        <a href="index.html" class="logo">
-            <span class="logo-icon">📚</span>
-            <span>StudyHub</span>
-        </a>
+    <div class="logo">
+                <img src="https://www.bing.com/th/id/OIP.mM3d6MZtdryTnThgMLl4kgHaE7?w=193&h=135&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2"
+                    alt="My Study Hub Logo" />
+                <a href="index.html"><span class="highlight">My Study Hub</span></a>
+    </div>
 
         <button class="menu-toggle" id="menu-toggle"
             aria-label="Open navigation" aria-expanded="false">
@@ -85,6 +86,50 @@
             aria-live="polite">
             Checking your account...
         </div>
+
+        <section class="dashboard-card weather-card"
+            aria-labelledby="owerri-weather-heading">
+            <div class="section-title-row">
+                <div>
+                    <span class="small-text">LOCAL WEATHER</span>
+                    <h2 id="owerri-weather-heading">Current Weather in Owerri</h2>
+                </div>
+                <button type="button"
+                    id="weather-refresh"
+                    class="btn btn-outline">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="weather-content">
+                <div class="weather-condition">
+                    <span id="weather-icon" class="weather-icon" aria-hidden="true">⛅</span>
+                    <div>
+                        <p id="weather-temperature" class="weather-temperature">--°C</p>
+                        <p id="weather-description" class="weather-description">Loading current conditions...</p>
+                    </div>
+                </div>
+
+                <dl class="weather-details">
+                    <div>
+                        <dt>Feels like</dt>
+                        <dd id="weather-feels-like">--°C</dd>
+                    </div>
+                    <div>
+                        <dt>Humidity</dt>
+                        <dd id="weather-humidity">--%</dd>
+                    </div>
+                    <div>
+                        <dt>Wind</dt>
+                        <dd id="weather-wind">-- km/h</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <p id="weather-status" class="weather-status" role="status" aria-live="polite">
+                Fetching live weather data...
+            </p>
+        </section>
 
 
         <!-- STUDY STATISTICS -->

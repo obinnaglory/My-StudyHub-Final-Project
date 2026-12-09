@@ -6,9 +6,15 @@
     <meta name="theme-color" content="#F8FAFC">
     <title>Student Dashboard | StudyHub Planner</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/schedule.js"></script>
 </head>
 <body>
     <header>
+        <div class="logo">
+                <img src="https://www.bing.com/th/id/OIP.mM3d6MZtdryTnThgMLl4kgHaE7?w=193&h=135&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2"
+                    alt="My Study Hub Logo" />
+                <a href="index.html"><span class="highlight">My Study Hub</span></a>
+        </div>
         <div class="divider dashboard-header">
             <h1 class="dashboard-brand"><a href="index.html">StudyHub<span class="highlight">.</span></a></h1>
             <nav aria-label="Main navigation">
@@ -27,7 +33,7 @@
                 <h2 id="welcome-heading">Your study dashboard</h2>
                 <p class="dashboard-intro">Keep your assignments, courses, and study time organized in one place.</p>
             </div>
-            <a class="btn" href="#add-assignment">＋ Add assignment</a>
+            <a class="btn" href="myassignment.html">＋ Add assignment</a>
         </section>
 
         <p class="sample-notice">Sample content for your first layout. Replace it with your own coursework as you build the app.</p>
@@ -184,18 +190,77 @@
                 </section>
 
                 <section class="dashboard-card dashboard-widget" aria-labelledby="weather-heading">
-                    <p class="widget-label">WEATHER STUDY TIP</p>
-                    <h2 id="weather-heading">Weather widget</h2>
-                    <p>Connect WeatherAPI to show local weather and suggest an indoor or outdoor study spot.</p>
+                    <div class="dashboard-weather-heading">
+                        <div>
+                            <p class="widget-label">LOCAL WEATHER</p>
+                            <h2 id="weather-heading">Current weather in Owerri</h2>
+                        </div>
+                        <button class="dashboard-weather-refresh"
+                            id="weather-refresh"
+                            type="button">
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="dashboard-weather-summary">
+                        <span id="weather-icon" class="dashboard-weather-icon" aria-hidden="true">⛅</span>
+                        <div>
+                            <p id="weather-temperature" class="dashboard-weather-temperature">--°C</p>
+                            <p id="weather-description" class="dashboard-weather-description">Loading current conditions...</p>
+                        </div>
+                    </div>
+                    <dl class="dashboard-weather-details">
+                        <div>
+                            <dt>Feels like</dt>
+                            <dd id="weather-feels-like">--°C</dd>
+                        </div>
+                        <div>
+                            <dt>Humidity</dt>
+                            <dd id="weather-humidity">--%</dd>
+                        </div>
+                        <div>
+                            <dt>Wind</dt>
+                            <dd id="weather-wind">-- km/h</dd>
+                        </div>
+                    </dl>
+                    <p id="weather-status" class="dashboard-weather-status" role="status" aria-live="polite">
+                        Fetching live weather data...
+                    </p>
                 </section>
 
                 <section class="dashboard-card dashboard-quote" aria-labelledby="quote-heading">
-                    <p class="widget-label">A LITTLE MOTIVATION</p>
-                    <h2 id="quote-heading">Small steps today make tomorrow's goals easier.</h2>
-                    <p>Connect a quotes API when you are ready to add daily quotes.</p>
+                    <div class="dashboard-quote-heading">
+                        <div>
+                            <p class="widget-label">A LITTLE MOTIVATION</p>
+                            <h2 id="quote-heading">A quote for you</h2>
+                        </div>
+                        <button class="dashboard-quote-refresh"
+                            id="quote-refresh"
+                            type="button">
+                            New quote
+                        </button>
+                    </div>
+                    <blockquote id="quote-text"
+                        class="dashboard-quote-text"
+                        aria-live="polite"
+                        aria-busy="true">
+                        Loading a quote...
+                    </blockquote>
+                    <p id="quote-author" class="dashboard-quote-author"></p>
+                    <p id="quote-status" class="dashboard-quote-status" role="status" aria-live="polite">
+                        Getting a quote...
+                    </p>
                 </section>
             </aside>
         </div>
     </main>
+
+    <footer class="site-footer">
+        <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true">📚</span>
+            <span>StudyHub Planner</span>
+        </a>
+        <p>Helping students plan better, study smarter and achieve more.</p>
+        <p class="copyright">&copy; <span id="current-year">2026</span> StudyHub Planner. All rights reserved.</p>
+    </footer>
 </body>
 </html>
